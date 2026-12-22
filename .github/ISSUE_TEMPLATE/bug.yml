@@ -1,0 +1,25 @@
+name: Bug
+description: A skill misleads, misses its own rules or does not install.
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: Never paste client code, names or findings here. Reproduce with the example, or describe it.
+  - type: input
+    id: skill
+    attributes:
+      label: Skill and coding agent
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true

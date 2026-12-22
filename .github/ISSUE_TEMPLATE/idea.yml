@@ -1,0 +1,17 @@
+name: Idea or feedback
+description: Suggest a skill or an improvement.
+labels: ["enhancement", "needs-triage"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What got in your way
+      description: Without client names or code.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+    validations:
+      required: true

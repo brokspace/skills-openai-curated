@@ -1,0 +1,16 @@
+{
+  "$schema": "https://raw.githubusercontent.com/brokspace/brok-sdk/main/shard.schema.json",
+  "name": "skills-openai-curated",
+  "version": "0.1.0",
+  "description": "Community import: security, CI, review and deploy skills from openai/skills (curated), unmodified (Apache-2.0; vercel-deploy MIT). Not affiliated with or endorsed by OpenAI",
+  "authors": [
+    "OpenAI and the skill authors (upstream)",
+    "Brokspace contributors (packaging)"
+  ],
+  "license": "Apache-2.0 AND MIT",
+  "repository": "https://github.com/brokspace/skills-openai-curated",
+  "brok": ">=0.37.0, <1.0.0",
+  "skills": [
+    "skills"
+  ]
+}

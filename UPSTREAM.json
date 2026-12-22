@@ -1,0 +1,25 @@
+{
+  "repository": "https://github.com/openai/skills",
+  "commit": "49f948faa9258a0c61caceaf225e179651397431",
+  "path": "skills/.curated",
+  "license": "Apache-2.0 AND MIT",
+  "license_scope": "skill",
+  "copyright": "OpenAI and the skill authors; vercel-deploy Copyright (c) 2026 Vercel (MIT); playwright includes material Copyright (c) Microsoft Corporation",
+  "notices": [],
+  "changes": "None: the skill folders are copied verbatim. Brokspace adds only packaging (shard.json, UPSTREAM.json, README, scripts, workflows).",
+  "skills": [
+    "cloudflare-deploy",
+    "gh-address-comments",
+    "gh-fix-ci",
+    "jupyter-notebook",
+    "linear",
+    "netlify-deploy",
+    "playwright",
+    "render-deploy",
+    "security-best-practices",
+    "security-ownership-map",
+    "security-threat-model",
+    "sentry",
+    "vercel-deploy"
+  ]
+}

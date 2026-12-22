@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [staging]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install the latest brok
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/bin" && cd "$RUNNER_TEMP/bin"
+          gh release download --repo brokspace/brok --pattern 'brok-linux-x86_64' --pattern 'brok-linux-x86_64.sha256'
+          echo "$(cat brok-linux-x86_64.sha256)  brok-linux-x86_64" | sha256sum -c
+          mv brok-linux-x86_64 brok && chmod +x brok
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+      - run: scripts/check.sh
