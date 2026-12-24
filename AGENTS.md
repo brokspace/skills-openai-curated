@@ -6,7 +6,8 @@ Operating guide for coding agents and contributors working in `brokspace/skills-
 ## Layout
 
 ```text
-skills/              verbatim copies of the upstream skill folders, with their LICENSE files
+skills/              copies of the upstream skill folders, with their LICENSE files, plus patches/
+patches/             the only changes to upstream files, applied by scripts/sync.sh (record each in README)
 UPSTREAM.json        source repository, pinned commit, path, license and the list of skills
 scripts/sync.sh      re-pulls skills/ from the pinned commit (or moves the pin)
 scripts/check.sh     what CI runs (needs brok 0.37 or newer, curl and jq on PATH)
@@ -15,7 +16,7 @@ shard.json           manifest
 
 ## Rules
 
-- Never edit anything under `skills/` by hand. Change `UPSTREAM.json` and run `scripts/sync.sh`; fix content upstream.
+- Never edit anything under `skills/` by hand. Change `UPSTREAM.json` or `patches/` and run `scripts/sync.sh`; fix content upstream where you can.
 - Never remove or change a LICENSE or NOTICE file, and keep the README section "Upstream, license and credits" accurate.
 - Add a skill only when its folder carries an Apache-2.0, MIT or BSD license at the pinned commit. No vendor terms,
   no NonCommercial or NoDerivatives licenses, nothing without a license.

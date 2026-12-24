@@ -6,7 +6,7 @@
   "license_scope": "skill",
   "copyright": "OpenAI and the skill authors; vercel-deploy Copyright (c) 2026 Vercel (MIT); playwright includes material Copyright (c) Microsoft Corporation",
   "notices": [],
-  "changes": "None: the skill folders are copied verbatim. Brokspace adds only packaging (shard.json, UPSTREAM.json, README, scripts, workflows).",
+  "changes": "Shortened the frontmatter description of security-ownership-map, security-threat-model to brok's 400-character limit (patches/0001-shorten-skill-descriptions.patch). Everything else in the skill folders is copied verbatim. Brokspace adds packaging (shard.json, UPSTREAM.json, README, scripts, patches, workflows).",
   "skills": [
     "cloudflare-deploy",
     "gh-address-comments",
