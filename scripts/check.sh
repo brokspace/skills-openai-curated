@@ -17,14 +17,17 @@ for dir in "$root"/skills/*/; do
   head="$(sed -n '2,/^---$/p' "$dir/SKILL.md")"
   [ "$(sed -n 's/^name: *//p' <<<"$head" | tr -d "\"'")" = "$skill" ] || fail "$skill: the frontmatter name must match the folder"
   grep -q '^description: .' <<<"$head" || fail "$skill: no description"
+  desc="$(sed -n 's/^description: *//p' <<<"$head")"
+  [ "$(jq -r 'length' <<<"$desc" 2>/dev/null || echo 0)" -le 400 ] || fail "$skill: the description is over 400 characters (brok's limit)"
   [ "$scope" = repo ] || ls "$dir"/LICENSE* >/dev/null 2>&1 || fail "$skill: no LICENSE in the skill folder"
 done
 
-# The skills are a verbatim copy: a fresh pull at the pinned commit must give the same tree.
+# The skills are a copy of upstream plus patches/: a fresh pull at the pinned commit must give the same tree.
 copy="$(mktemp -d)"
 work="$(mktemp -d)"
 trap 'rm -rf "$copy" "$work"' EXIT
 cp -R "$root/scripts" "$root/UPSTREAM.json" "$copy/"
+[ ! -d "$root/patches" ] || cp -R "$root/patches" "$copy/"
 "$copy/scripts/sync.sh" >/dev/null
 diff -r "$root/skills" "$copy/skills" >/dev/null || fail "skills/ differs from upstream at the pinned commit: run scripts/sync.sh"
 

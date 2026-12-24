@@ -1,0 +1,24 @@
+diff --git a/skills/security-ownership-map/SKILL.md b/skills/security-ownership-map/SKILL.md
+index 0164d0d..7b39fab 100644
+--- a/skills/security-ownership-map/SKILL.md
++++ b/skills/security-ownership-map/SKILL.md
+@@ -1,6 +1,6 @@
+ ---
+ name: "security-ownership-map"
+-description: "Analyze git repositories to build a security ownership topology (people-to-file), compute bus factor and sensitive-code ownership, and export CSV/JSON for graph databases and visualization. Trigger only when the user explicitly wants a security-oriented ownership or bus-factor analysis grounded in git history (for example: orphaned sensitive code, security maintainers, CODEOWNERS reality checks for risk, sensitive hotspots, or ownership clusters). Do not trigger for general maintainer lists or non-security ownership questions."
++description: "Analyze git repositories to build a security ownership topology (people-to-file), compute bus factor and sensitive-code ownership, and export CSV/JSON for graph databases. Trigger only when the user explicitly wants security-oriented ownership or bus-factor analysis from git history (orphaned sensitive code, CODEOWNERS reality checks, hotspots). Not for general maintainer lists."
+ ---
+ 
+ # Security Ownership Map
+diff --git a/skills/security-threat-model/SKILL.md b/skills/security-threat-model/SKILL.md
+index abd3c1c..f4139de 100644
+--- a/skills/security-threat-model/SKILL.md
++++ b/skills/security-threat-model/SKILL.md
+@@ -1,6 +1,6 @@
+ ---
+ name: "security-threat-model"
+-description: "Repository-grounded threat modeling that enumerates trust boundaries, assets, attacker capabilities, abuse paths, and mitigations, and writes a concise Markdown threat model. Trigger only when the user explicitly asks to threat model a codebase or path, enumerate threats/abuse paths, or perform AppSec threat modeling. Do not trigger for general architecture summaries, code review, or non-security design work."
++description: "Repository-grounded threat modeling that enumerates trust boundaries, assets, attacker capabilities, abuse paths, and mitigations, and writes a concise Markdown threat model. Trigger only when the user explicitly asks to threat model a codebase or path, enumerate threats/abuse paths, or do AppSec threat modeling. Not for architecture summaries, code review, or non-security design."
+ ---
+ 
+ # Threat Model Source Code Repo

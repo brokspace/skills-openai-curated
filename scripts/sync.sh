@@ -3,6 +3,7 @@
 # skill folder still carries a permissive license (Apache-2.0, MIT or BSD). Needs curl, tar and jq.
 # Usage: scripts/sync.sh            re-pull at the pinned commit (reproduces skills/ exactly)
 #        scripts/sync.sh <sha>      move the pin to <sha>: re-review every LICENSE diff before you commit
+# After the copy it applies patches/*.patch in order: the only changes Brokspace makes to the upstream files.
 # Part of the Brokspace packaging (MIT, see LICENSE-BROKSPACE); the skills keep their upstream license.
 set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
@@ -37,6 +38,10 @@ for skill in $(jq -r '.skills[]' "$meta"); do
     permissive "$lic" || fail "$skill: its LICENSE is not Apache-2.0, MIT or BSD: drop it from UPSTREAM.json"
   fi
   cp -R "$src" "$root/skills/$skill"
+done
+for p in "$root"/patches/*.patch; do
+  [ -e "$p" ] || continue
+  patch -s -p1 -d "$root" < "$p" || fail "$(basename "$p") does not apply any more: refresh it"
 done
 if [ -n "${1:-}" ]; then
   jq --arg c "$commit" '.commit = $c' "$meta" > "$meta.tmp" && mv "$meta.tmp" "$meta"
